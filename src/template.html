@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimsett's Italy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family travel keepsake, confident, unfussy
+   IDEA: an Italian rail timetable crossed with a postcard album
+   PICTURE: a full screen cover photo of the Grand Canal, then one photo per day and per stop
+   COLOUR and TYPE: Venetian terracotta lead, lagoon teal support, gold accent; Fraunces titles, Inter text
+   LAYOUT: cover, plan switch, must haves, day cards down a single line, then weather, trains, hotels */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf6f0,#14181b);--card:light-dark(#ffffff,#1c2226);--ink:light-dark(#1f2328,#ece7df);--muted:light-dark(#5e6266,#a6a39d);
+ --line:light-dark(#e6ddd0,#2d353a);--terra:light-dark(#b4492b,#e2795b);--teal:light-dark(#0e5c5a,#5cc2bd);--gold:light-dark(#b8860b,#e3b54a);
+ --tealsoft:light-dark(#e2f0ee,#173230);--terrasoft:light-dark(#f8e6de,#3a221a);--goldsoft:light-dark(#f7edd2,#3a3018);--guesssoft:light-dark(#eee9f8,#2a2540);--guess:light-dark(#5c449a,#b9a2ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+a{color:var(--teal)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{display:block;max-width:100%}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+.cover{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.05) 30%,rgba(10,20,25,.55) 55%,rgba(10,20,25,.85) 100%)}
+.cover .in{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:1100px}
+.cover small{font-size:15px;letter-spacing:.02em;opacity:.92}
+.cover h1{font-size:clamp(56px,13vw,150px);font-weight:800;line-height:.95;margin:8px 0 14px}
+.cover h1{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}.cover h1 span{color:#ff5a3c;text-shadow:0 2px 18px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.8)}
+.cover p{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin:0 0 22px}
+.route{display:flex;flex-wrap:wrap;gap:8px}
+.route span{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;font-size:14px}
+.scroll-cue{display:inline-block;margin-top:26px;color:#fff;font-weight:600}
+.planbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.planbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(5vw,16px)}
+.planbar button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--terra);background:transparent;color:var(--terra);cursor:pointer}
+.planbar button[aria-pressed=true]{background:var(--terra);color:#fff}
+.planbar .nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pcard h3{color:var(--terra)}.pcard ul{margin:8px 0 0;padding-left:18px}
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:18px}
+.must div{background:var(--goldsoft);border-radius:12px;padding:14px 16px}
+.must b{display:block;font-family:Fraunces,serif;font-size:18px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:5px;white-space:nowrap;vertical-align:1px}
+.tag.book{background:var(--terrasoft);color:var(--terra)}.tag.local{background:var(--tealsoft);color:var(--teal)}.tag.guess{background:var(--guesssoft);color:var(--guess)}.tag.must{background:var(--goldsoft);color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:10px}
+.days{display:flex;flex-direction:column;gap:28px;margin-top:20px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+
+.hero{position:relative;margin:0;aspect-ratio:21/8;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:6px}
+.dbody{padding:18px clamp(16px,3vw,28px) 22px}
+.dayhead .date{color:var(--terra);font-weight:600;font-size:15px}
+.wx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:var(--tealsoft);border-radius:10px;padding:10px 14px;margin:12px 0 14px;font-size:14px}
+.wx b{color:var(--teal)}.wx em{color:var(--muted)}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.plan li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;align-items:start}
+.plan li.hasimg{grid-template-columns:6rem minmax(0,1fr) 150px}
+.plan .t{font-weight:600;color:var(--muted);font-size:14px;padding-top:2px;white-space:nowrap}
+.plan li img{width:150px;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.plan li.train{background:#0b3f3e;color:#eaf6f4;border-left:6px solid #f3c55a;border-radius:10px;padding:12px 14px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14.5px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.plan li.train .t{color:#f3c55a;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;display:flex;flex-direction:column;gap:3px}
+.plan li.train .tl{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b3f3e;background:#f3c55a;border-radius:4px;padding:2px 6px;width:max-content}
+.plan li.train a{color:#fff}.plan li.train .tag{background:rgba(255,255,255,.16);color:#fff}
+.ti{width:15px;height:15px;flex:none}
+.trainday{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;background:#0b3f3e;color:#eaf6f4;border-radius:99px;padding:4px 12px 4px 10px;font:500 14px "JetBrains Mono",ui-monospace,monospace}
+.trainday b{color:#f3c55a;text-transform:uppercase;font-size:12px;letter-spacing:.06em}.trainday .ti{color:#f3c55a}
+.sleep{margin:14px 0 0;font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+td.n{white-space:nowrap}
+.pack{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pack span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px}
+.note{color:var(--muted);font-size:14px;margin-top:10px;max-width:70ch}
+.credits{font-size:13px;color:var(--muted);columns:2 320px;padding-left:18px}
+footer{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.plan li,.plan li.hasimg{grid-template-columns:1fr}.plan li img{width:100%;max-width:420px}.hero{aspect-ratio:16/9}.planbar .nav{margin-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--muted)}}
+@media print{.planbar{display:none}.cover{min-height:auto;height:60vh}.day{break-inside:avoid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="cover">
+<img src="img/venice-grand-canal.jpg" alt="The Rialto Bridge on Venice's Grand Canal">
+<div class="in">
+<small>March 16 to 23, 2027 · 3 adults and a 15 year old · by train</small>
+<h1>Wimsett's <span>Italy</span></h1>
+<p>Venice, Bologna, Florence, the Tuscan spas, Lucca, Pisa, Orvieto and Rome, in eight days.</p>
+<div class="route"><span>Malpensa</span><span>Venice</span><span>Florence</span><span>Tuscan spas</span><span>Rome</span><span>Malpensa</span></div>
+<a class="scroll-cue" href="#musts">See the trip ↓</a>
+</div>
+</header>
+
+<nav class="planbar" aria-label="Sections"><div class="wrap">
+<div class="nav"><a href="#days">Days</a><a href="#weather">Weather</a><a href="#trains">Trains</a><a href="#hotels">Hotels</a></div>
+</div></nav>
+
+<section class="band" id="musts"><div class="wrap">
+<h2>Our must haves</h2>
+<div class="must">
+<div><b>Trevi Fountain, above and below</b>The fountain by day and night, plus Vicus Caprarius, the Roman ruins beneath it.</div>
+<div><b>Thermal spa near Florence</b>Grotta Giusti's natural thermal steam cave, near Montecatini.</div>
+<div><b>Florence's greats</b>David, the Duomo dome, the Uffizi, Ponte Vecchio, Piazzale Michelangelo.</div>
+<div><b>Rome's greats</b>Colosseum and Forum, Pantheon, Borghese, Vatican Museums, Sistine Chapel, St. Peter's.</div>
+<div><b>Venice's greats</b>The Grand Canal, St. Mark's, the Doge's Palace and the Bridge of Sighs.</div>
+</div>
+<div class="legend"><span><span class="tag must">Must have</span> on our list</span><span><span class="tag book">Book ahead</span> timed ticket</span><span><span class="tag local">Lesser known</span> off the main list</span><span><span class="tag guess">Guess</span> check before relying on it</span></div>
+</div></section>
+
+<section class="band" id="days" style="padding-top:0"><div class="wrap">
+<h2 id="dayhead">Day by day</h2>
+<div class="days">{{DAYS}}</div>
+</div></section>
+
+<section class="band" id="weather" style="background:var(--tealsoft)"><div class="wrap">
+<h2>What the weather is usually like</h2>
+<p class="note">These are typical mid March averages from long term climate data, not a forecast. A real forecast only firms up about 10 days out, so check again around March 6. Expect cool mornings, mild afternoons and some rain somewhere along the way. Clocks in Italy don't change until March 28, so sunsets stay around 6:10 to 6:20 PM.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Place</th><th>Day high</th><th>Night low</th><th>Rain</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Venice</td><td class="n">55°F / 13°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 4</td><td>Damp and breezy on the water; highs climb from about 50°F to 58°F over March. The MOSE barriers now hold back most high water.</td></tr>
+<tr><td>Bologna</td><td class="n">59°F / 15°C</td><td class="n">40°F / 4°C</td><td>about 1 day in 4</td><td>Most of the center is under porticoes, so rain hardly matters.</td></tr>
+<tr><td>Florence, Montecatini, Lucca, Pisa</td><td class="n">60°F / 16°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 3</td><td>Lovely in the sun, cool after dark. Thermal water is 28 to 34°C, so bring a cover up for the walk out.</td></tr>
+<tr><td>Orvieto</td><td class="n">57°F / 14°C</td><td class="n">39°F / 4°C</td><td>about 1 day in 3</td><td>Windy on the hilltop.</td></tr>
+<tr><td>Rome</td><td class="n">62°F / 17°C</td><td class="n">45°F / 7°C</td><td>about 1 day in 3</td><td>The warmest stop. Light jacket weather; the Colosseum has little shade but March sun is gentle.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Pack for it</h3>
+<div class="pack"><span>Layers</span><span>Light waterproof jacket</span><span>Compact umbrella</span><span>Shoes you can walk in all day</span><span>Swimsuits for the spa</span><span>Swim caps (or buy at Grotta Giusti)</span><span>Flip flops</span><span>A scarf for church visits</span></div>
+<p class="note">Rainy day swaps: in Florence, move the Uffizi or Accademia earlier and save Piazzale Michelangelo for the clearer evening. In Rome, swap the Aventine walk for San Clemente or the Vatican. The spa day is good in any weather.</p>
+</div></section>
+
+<section class="band" id="trains"><div class="wrap">
+<h2>Trains</h2>
+<p class="note">Times from Trainline route pages, checked Nov 28 and 29, 2026. March 2027 departures aren't on sale yet, so the times shown are targets. Book the fast legs as 4 adults; your 15 year old most likely pays the adult fare.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Day</th><th>Leg</th><th>Time</th></tr></thead><tbody>
+<tr><td>Tue 16</td><td>Malpensa → Milano Centrale → Venice</td><td class="n">~50m + 2h13</td></tr>
+<tr><td>Wed 17</td><td>Venice → Bologna → Florence</td><td class="n">1h21 + ~40m</td></tr>
+<tr><td>Fri 19</td><td>Florence → Montecatini Terme (regional)</td><td class="n">~50m</td></tr>
+<tr><td>Fri 19</td><td>Montecatini → Lucca → Pisa → Florence</td><td class="n">~30m, 20m, 46m</td></tr>
+<tr><td>Sat 20</td><td>Florence → Orvieto → Rome</td><td class="n">~2h + 1h15</td></tr>
+<tr><td>Mon 22</td><td>Rome → Milano Centrale → Malpensa</td><td class="n">3h10 + 50m</td></tr>
+</tbody></table></div>
+<p class="note">Book at <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener">Trenitalia</a>, <a href="https://www.italotreno.com/en" target="_blank" rel="noopener">Italo</a> or <a href="https://www.thetrainline.com" target="_blank" rel="noopener">Trainline</a>. The <a href="https://www.malpensaexpress.it/en/" target="_blank" rel="noopener">Malpensa Express</a> can be bought on the day.</p>
+</div></section>
+
+<section class="band" id="hotels" style="padding-top:0"><div class="wrap">
+<h2>Hotels</h2>
+<p class="note">Florence is booked: Artè Boutique Hotel, Mar 17 to 20. Prices are totals for 2 rooms, before tax, checked Nov 28 and 29, 2026.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Stay</th><th>Pick</th><th>Other options</th></tr></thead><tbody>
+<tr><td>Venice, Mar 16</td><td><a href="https://www.booking.com/hotel/it/palazzo-keller-venezia1.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Palazzo Keller</a> €391</td><td><a href="https://www.booking.com/hotel/it/concordia.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Concordia</a> €302 · <a href="https://www.booking.com/hotel/it/colombina.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Colombina</a> €382 · <a href="https://www.booking.com/hotel/it/dona-palace.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Donà Palace</a> €433 · <a href="https://www.booking.com/hotel/it/h10-palazzo-canova.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">H10 Palazzo Canova</a> €491 · AC Hotel Venezia (Bonvoy MMF) €412</td></tr>
+<tr><td>Rome, Mar 20 to 22</td><td><a href="https://www.booking.com/hotel/it/la-maison-d-39-art-suites.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Minerva Relais</a> €670</td><td><a href="https://www.booking.com/hotel/it/torre-argentina-relais-residenze-di-charme.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Torre Argentina Relais</a> €856 · <a href="https://www.booking.com/hotel/it/cloud-7-roma.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Cloud 7 Roma</a> €1,136 · <a href="https://www.booking.com/hotel/it/h10-palazzo-galla.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">H10 Palazzo Galla</a> €1,287 · <a href="https://www.booking.com/hotel/it/lunetta.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Lunetta</a> €1,433</td></tr>
+<tr><td>Malpensa, Mar 22</td><td>Sheraton Milan Malpensa (Bonvoy MMF) €388</td><td>Moxy €244 (shuttle) · Hotel Villa Malpensa €250 (shuttle)</td></tr>
+</tbody></table></div>
+<p class="note">The three picks come to about €1,449 before VAT and city tourist taxes. Still to confirm: which terminal the Mar 23 flight uses, and Colosseum Full Experience or standard ticket.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><footer>
+<h3 style="font-size:17px;margin-bottom:8px">Photo credits</h3>
+<p>Photos from Wikimedia Commons, used under their Creative Commons licenses. Tap a title for the original.</p>
+<ul class="credits">{{CREDITS}}</ul>
+<p>Weather: typical averages from climate-data sources, not a forecast. Anything tagged Guess is an estimate, not a published 2027 fact.</p>
+</footer></div></section>
+
+</body></html>
