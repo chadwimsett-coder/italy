@@ -83,6 +83,35 @@ footer{font-size:13px;color:var(--muted)}
 @media(max-width:700px){.plan li,.plan li.hasimg{grid-template-columns:1fr}.plan li img{width:100%;max-width:420px}.hero{aspect-ratio:16/9}.planbar .nav{margin-left:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--muted)}}
 @media print{.planbar{display:none}.cover{min-height:auto;height:60vh}.day{break-inside:avoid}}
+
+.tag.booked{background:var(--teal);color:#fff}
+.plan li.box{background:var(--goldsoft);border:1px dashed var(--gold);border-radius:10px;padding:12px 14px}
+.kind{display:table;margin:0 0 8px;background:var(--terra);color:#fff;font:700 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.day.special{border:2px solid var(--terra)}
+.dnum{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.55);color:#fff;font:600 12px "JetBrains Mono",ui-monospace,monospace;padding:3px 9px;border-radius:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px) 10px;max-width:1040px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 11px;font:600 14px "JetBrains Mono",ui-monospace,monospace;min-height:40px;display:flex;align-items:center;gap:6px}
+.chips small{font:500 12px Inter,sans-serif;color:var(--muted)}
+html{scroll-padding-top:120px}
+.eat{margin-top:16px;background:var(--goldsoft);border-radius:12px;padding:4px 16px}
+.eat summary{cursor:pointer;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;list-style:none}
+.eat summary::-webkit-details-marker{display:none}
+.eat summary span{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;color:var(--gold)}
+.eat summary span::before{content:"+ ";}.eat[open] summary span::before{content:"− "}
+.eat summary small{color:var(--muted);font-size:14px}
+.eat[open]{padding-bottom:14px}
+.ecity{font-weight:700;margin:12px 0 2px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 18px}
+.egrid ul{margin:2px 0;padding-left:18px}.egrid li{font-size:14.5px;margin:4px 0}
+.elab{margin:8px 0 0;font:700 12px "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+.elab.food{color:var(--teal)}.elab.pizza{color:var(--terra)}.elab.drinks{color:var(--guess)}.elab.dessert{color:light-dark(#b8337a,#f08ac0)}
+.todo{margin:16px 0 0;padding:0;list-style:none;counter-reset:td;display:grid;gap:10px}
+.todo li{counter-increment:td;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.todo li::before{content:counter(td);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;font:700 14px Inter,sans-serif;display:grid;place-items:center}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:18px}
+.ideas .pcard ul{font-size:15px}.ideas h4{margin:14px 0 2px;font-size:15px}
+tr.total td{font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -90,80 +119,149 @@ footer{font-size:13px;color:var(--muted)}
 <header class="cover">
 <img src="img/venice-grand-canal.jpg" alt="The Rialto Bridge on Venice's Grand Canal">
 <div class="in">
-<small>March 16 to 23, 2027 · 3 adults and a 15 year old · by train</small>
+<small>March 16 to 23, 2027 · 3 adults and a 15 year old · by train · every hotel booked</small>
 <h1>Wimsett's <span>Italy</span></h1>
-<p>Venice, Bologna, Florence, the Tuscan spas, Lucca, Pisa, Orvieto and Rome, in eight days.</p>
-<div class="route"><span>Malpensa</span><span>Venice</span><span>Florence</span><span>Tuscan spas</span><span>Rome</span><span>Malpensa</span></div>
+<p>Venice, Bologna, Florence, the Grotta Giusti spa, Lucca, Pisa, Orvieto and Rome, in eight days.</p>
+<div class="route"><span>Malpensa</span><span>Venice</span><span>Bologna</span><span>Florence</span><span>Lucca + Pisa</span><span>Orvieto</span><span>Rome</span><span>Malpensa</span></div>
 <a class="scroll-cue" href="#musts">See the trip ↓</a>
 </div>
 </header>
 
 <nav class="planbar" aria-label="Sections"><div class="wrap">
-<div class="nav"><a href="#days">Days</a><a href="#weather">Weather</a><a href="#trains">Trains</a><a href="#hotels">Hotels</a></div>
-</div></nav>
+<div class="nav"><a href="#days">Days</a><a href="#hotels">Hotels</a><a href="#trains">Trains</a><a href="#todo">To do</a><a href="#weather">Weather</a><a href="#ideas">More ideas</a></div>
+</div><div class="chips" aria-label="Jump to a day">{{CHIPS}}</div></nav>
 
 <section class="band" id="musts"><div class="wrap">
 <h2>Our must haves</h2>
 <div class="must">
-<div><b>Trevi Fountain, above and below</b>The fountain by day and night, plus Vicus Caprarius, the Roman ruins beneath it.</div>
-<div><b>Thermal spa near Florence</b>Grotta Giusti's natural thermal steam cave, near Montecatini.</div>
+<div><b>Trevi Fountain, above and below</b>The fountain by night on Saturday, plus Vicus Caprarius, the Roman ruins beneath it, on Sunday.</div>
+<div><b>Thermal spa near Florence</b>Grotta Giusti's natural thermal steam cave, Friday at 9:00.</div>
 <div><b>Florence's greats</b>David, the Duomo dome, the Uffizi, Ponte Vecchio, Piazzale Michelangelo.</div>
-<div><b>Rome's greats</b>Colosseum and Forum, Pantheon, Borghese, Vatican Museums, Sistine Chapel, St. Peter's.</div>
-<div><b>Venice's greats</b>The Grand Canal, St. Mark's, the Doge's Palace and the Bridge of Sighs.</div>
+<div><b>Rome's greats</b>Colosseum and Forum, Pantheon, Borghese, the Vatican before opening, Sistine Chapel, St. Peter's.</div>
+<div><b>Venice's greats</b>The Grand Canal, a traghetto gondola, St. Mark's, the Doge's Palace and the Bridge of Sighs.</div>
 </div>
-<div class="legend"><span><span class="tag must">Must have</span> on our list</span><span><span class="tag book">Book ahead</span> timed ticket</span><span><span class="tag local">Lesser known</span> off the main list</span><span><span class="tag guess">Guess</span> check before relying on it</span></div>
+<div class="legend"><span><span class="tag must">Must have</span> on our list</span><span><span class="tag book">Book ahead</span> timed ticket</span><span><span class="tag booked">Booked</span> hotel reserved</span><span><span class="tag local">Lesser known</span> off the main list</span><span><span class="tag guess">Guess</span> check before relying on it</span></div>
 </div></section>
 
 <section class="band" id="days" style="padding-top:0"><div class="wrap">
 <h2 id="dayhead">Day by day</h2>
+<p class="note">Train legs look like a departure board. The two stopovers and the day trip have a red outline. Each day ends with where to eat: tap it to open.</p>
 <div class="days">{{DAYS}}</div>
-</div></section>
-
-<section class="band" id="weather" style="background:var(--tealsoft)"><div class="wrap">
-<h2>What the weather is usually like</h2>
-<p class="note">These are typical mid March averages from long term climate data, not a forecast. A real forecast only firms up about 10 days out, so check again around March 6. Expect cool mornings, mild afternoons and some rain somewhere along the way. Clocks in Italy don't change until March 28, so sunsets stay around 6:10 to 6:20 PM.</p>
-<div class="tw"><table class="stack"><thead><tr><th>Place</th><th>Day high</th><th>Night low</th><th>Rain</th><th>What it means</th></tr></thead><tbody>
-<tr><td>Venice</td><td class="n">55°F / 13°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 4</td><td>Damp and breezy on the water; highs climb from about 50°F to 58°F over March. The MOSE barriers now hold back most high water.</td></tr>
-<tr><td>Bologna</td><td class="n">59°F / 15°C</td><td class="n">40°F / 4°C</td><td>about 1 day in 4</td><td>Most of the center is under porticoes, so rain hardly matters.</td></tr>
-<tr><td>Florence, Montecatini, Lucca, Pisa</td><td class="n">60°F / 16°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 3</td><td>Lovely in the sun, cool after dark. Thermal water is 28 to 34°C, so bring a cover up for the walk out.</td></tr>
-<tr><td>Orvieto</td><td class="n">57°F / 14°C</td><td class="n">39°F / 4°C</td><td>about 1 day in 3</td><td>Windy on the hilltop.</td></tr>
-<tr><td>Rome</td><td class="n">62°F / 17°C</td><td class="n">45°F / 7°C</td><td>about 1 day in 3</td><td>The warmest stop. Light jacket weather; the Colosseum has little shade but March sun is gentle.</td></tr>
-</tbody></table></div>
-<h3 style="margin-top:22px">Pack for it</h3>
-<div class="pack"><span>Layers</span><span>Light waterproof jacket</span><span>Compact umbrella</span><span>Shoes you can walk in all day</span><span>Swimsuits for the spa</span><span>Swim caps (or buy at Grotta Giusti)</span><span>Flip flops</span><span>A scarf for church visits</span></div>
-<p class="note">Rainy day swaps: in Florence, move the Uffizi or Accademia earlier and save Piazzale Michelangelo for the clearer evening. In Rome, swap the Aventine walk for San Clemente or the Vatican. The spa day is good in any weather.</p>
-</div></section>
-
-<section class="band" id="trains"><div class="wrap">
-<h2>Trains</h2>
-<p class="note">Times from Trainline route pages, checked Nov 28 and 29, 2026. March 2027 departures aren't on sale yet, so the times shown are targets. Book the fast legs as 4 adults; your 15 year old most likely pays the adult fare.</p>
-<div class="tw"><table class="stack"><thead><tr><th>Day</th><th>Leg</th><th>Time</th></tr></thead><tbody>
-<tr><td>Tue 16</td><td>Malpensa → Milano Centrale → Venice</td><td class="n">~50m + 2h13</td></tr>
-<tr><td>Wed 17</td><td>Venice → Bologna → Florence</td><td class="n">1h21 + ~40m</td></tr>
-<tr><td>Fri 19</td><td>Florence → Montecatini Terme (regional)</td><td class="n">~50m</td></tr>
-<tr><td>Fri 19</td><td>Montecatini → Lucca → Pisa → Florence</td><td class="n">~30m, 20m, 46m</td></tr>
-<tr><td>Sat 20</td><td>Florence → Orvieto → Rome</td><td class="n">~2h + 1h15</td></tr>
-<tr><td>Mon 22</td><td>Rome → Milano Centrale → Malpensa</td><td class="n">3h10 + 50m</td></tr>
-</tbody></table></div>
-<p class="note">Book at <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener">Trenitalia</a>, <a href="https://www.italotreno.com/en" target="_blank" rel="noopener">Italo</a> or <a href="https://www.thetrainline.com" target="_blank" rel="noopener">Trainline</a>. The <a href="https://www.malpensaexpress.it/en/" target="_blank" rel="noopener">Malpensa Express</a> can be bought on the day.</p>
 </div></section>
 
 <section class="band" id="hotels" style="padding-top:0"><div class="wrap">
 <h2>Hotels</h2>
-<p class="note">Florence is booked: Artè Boutique Hotel, Mar 17 to 20. Prices are totals for 2 rooms, before tax, checked Nov 28 and 29, 2026.</p>
-<div class="tw"><table class="stack"><thead><tr><th>Stay</th><th>Pick</th><th>Other options</th></tr></thead><tbody>
-<tr><td>Venice, Mar 16</td><td><a href="https://www.booking.com/hotel/it/palazzo-keller-venezia1.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Palazzo Keller</a> €391</td><td><a href="https://www.booking.com/hotel/it/concordia.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Concordia</a> €302 · <a href="https://www.booking.com/hotel/it/colombina.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Colombina</a> €382 · <a href="https://www.booking.com/hotel/it/dona-palace.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Donà Palace</a> €433 · <a href="https://www.booking.com/hotel/it/h10-palazzo-canova.html?checkin=2027-03-16&amp;checkout=2027-03-17&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">H10 Palazzo Canova</a> €491 · AC Hotel Venezia (Bonvoy MMF) €412</td></tr>
-<tr><td>Rome, Mar 20 to 22</td><td><a href="https://www.booking.com/hotel/it/la-maison-d-39-art-suites.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Minerva Relais</a> €670</td><td><a href="https://www.booking.com/hotel/it/torre-argentina-relais-residenze-di-charme.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Torre Argentina Relais</a> €856 · <a href="https://www.booking.com/hotel/it/cloud-7-roma.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Cloud 7 Roma</a> €1,136 · <a href="https://www.booking.com/hotel/it/h10-palazzo-galla.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">H10 Palazzo Galla</a> €1,287 · <a href="https://www.booking.com/hotel/it/lunetta.html?checkin=2027-03-20&amp;checkout=2027-03-22&amp;group_adults=3&amp;no_rooms=2&amp;group_children=1&amp;age=15" target="_blank" rel="noopener">Lunetta</a> €1,433</td></tr>
-<tr><td>Malpensa, Mar 22</td><td>Sheraton Milan Malpensa (Bonvoy MMF) €388</td><td>Moxy €244 (shuttle) · Hotel Villa Malpensa €250 (shuttle)</td></tr>
+<p class="note">All four hotels are booked on Booking.com with free cancellation. Prices are what the Booking.com account shows, in US dollars. City tourist taxes per person per night are usually paid at the hotel.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Stay</th><th>Hotel</th><th>Booked</th><th>Why it works</th></tr></thead><tbody>
+<tr><td><b>Venice</b><br>Tue Mar 16 · 1 night</td><td><a href="https://www.booking.com/hotel/it/palazzo-veneziano.html" target="_blank" rel="noopener"><b>Palazzo Veneziano</b></a> <span class="tag booked">Booked</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Palazzo+Veneziano%2C+Fondamenta+delle+Zattere+1413%2C+Venice" target="_blank" rel="noopener">Fondamenta delle Zattere 1413</a>, Dorsoduro</td><td class="n">US$458</td><td>Quiet canal side spot on the Zattere, rated about 9.4, with a well reviewed buffet breakfast. Check in 2:00, checkout noon. The station is about 1.4 km away, so use the vaporetto with bags.</td></tr>
+<tr><td><b>Florence</b><br>Mar 17 to 20 · 3 nights</td><td><a href="https://www.booking.com/hotel/it/arte-39-boutique.html" target="_blank" rel="noopener"><b>Artè Boutique Hotel</b></a> <span class="tag booked">Booked</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Arte%27+Boutique+Hotel%2C+Via+Cavour+14%2C+Florence" target="_blank" rel="noopener">Via Cavour 14</a></td><td class="n">US$1,514</td><td>A 13 room boutique hotel about 200 m from the Accademia and 300 m from the Duomo. Check in runs 2:00 to 9:00 PM, so send your arrival time.</td></tr>
+<tr><td><b>Rome</b><br>Mar 20 to 22 · 2 nights</td><td><a href="https://www.hotelartemide.it/" target="_blank" rel="noopener"><b>Hotel Artemide</b></a> <span class="tag booked">Booked</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Artemide%2C+Via+Nazionale+22%2C+Rome" target="_blank" rel="noopener">Via Nazionale 22</a></td><td class="n">US$1,356</td><td>10 min on foot from Termini for both train days, 4 min to Metro A at Repubblica, about 13 min to Trevi. Big buffet breakfast, Ambrosia rooftop bar and a spa. Checkout noon.</td></tr>
+<tr><td><b>Malpensa</b><br>Mon Mar 22 · 1 night</td><td><a href="https://www.marriott.com/hotels/travel/milmp-sheraton-milan-malpensa-airport-hotel-and-conference-centre/" target="_blank" rel="noopener"><b>Sheraton Milan Malpensa</b></a> <span class="tag booked">Booked</span></td><td class="n">US$576</td><td>Walk to Terminal 1 in the morning. A daily price check on the Marriott MMF rate (2 rooms with breakfast) runs through Jan 2 and emails you if it hits a new low.</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">US$3,904</td><td>Before city taxes paid on site.</td></tr>
 </tbody></table></div>
-<p class="note">The three picks come to about €1,449 before VAT and city tourist taxes. Still to confirm: which terminal the Mar 23 flight uses, and Colosseum Full Experience or standard ticket.</p>
+<p class="note"><b>Station to hotel.</b> Venice: about 1.4 km with bridges and steps, so ride the vaporetto (the plan takes line 1 via Rialto first). Florence: about 1 km, a 12 to 15 min walk past San Lorenzo, or a short taxi. Rome: about a 10 min walk up Via Nazionale. Malpensa: a covered walkway from Terminal 1, no shuttle needed.</p>
+</div></section>
+
+<section class="band" id="trains" style="padding-top:0"><div class="wrap">
+<h2>Trains</h2>
+<p class="note">Journey times, train counts and lowest fares come from Trainline's route pages, checked Nov 28 and 29, 2026. Times are targets until the March 2027 timetables go on sale, so check again in December and January. Fares are per person when booked early. Three times moved in this version: leaving Venice (~1:45 PM, to fetch bags from the Zattere), Bologna to Florence (~7:30 PM, to reach the Artè before its 9 PM desk closing), and leaving Rome (~3:00 PM, to collect bags at the Artemide).</p>
+<div class="tw"><table class="stack"><thead><tr><th>Day</th><th>Leg</th><th>Train</th><th>Time</th><th>A day</th><th>From</th><th>Plan</th></tr></thead><tbody>
+<tr><td class="n">Tue 16</td><td>Malpensa T1 → Milano Centrale</td><td>Malpensa Express</td><td class="n">~50m</td><td>every 30 min</td><td class="n">~€13</td><td class="n">~8:30 AM</td></tr>
+<tr><td class="n">Tue 16</td><td>Milano Centrale → Venezia S. Lucia</td><td>Frecciarossa or Italo</td><td class="n">from 2h13</td><td>28</td><td class="n">$14</td><td class="n">~10:05 AM</td></tr>
+<tr><td class="n">Wed 17</td><td>Venezia S. Lucia → Bologna</td><td>Frecciarossa or Italo</td><td class="n">from 1h21</td><td>35</td><td></td><td class="n">~1:45 PM</td></tr>
+<tr><td class="n">Wed 17</td><td>Bologna → Firenze S.M.N.</td><td>Frecciarossa or Italo</td><td class="n">37 to 45m</td><td>52</td><td class="n">$9</td><td class="n">~7:30 PM</td></tr>
+<tr><td class="n">or</td><td>Venezia S. Lucia → Firenze S.M.N., direct</td><td>Frecciarossa or Italo</td><td class="n">from 1h59</td><td>19</td><td class="n">$11</td><td>If you skip Bologna</td></tr>
+<tr><td class="n">Fri 19</td><td>Firenze S.M.N. → Montecatini Terme</td><td>Regional</td><td class="n">~50m</td><td></td><td></td><td class="n">~7:45 AM <span class="tag guess">Guess</span></td></tr>
+<tr><td class="n">Fri 19</td><td>Montecatini Terme → Lucca</td><td>Regional</td><td class="n">~30m</td><td></td><td></td><td class="n">~10:45 AM <span class="tag guess">Guess</span></td></tr>
+<tr><td class="n">Fri 19</td><td>Lucca → Pisa Centrale</td><td>Regional</td><td class="n">20 to 46m</td><td>19</td><td></td><td class="n">~3:15 PM</td></tr>
+<tr><td class="n">Fri 19</td><td>Pisa Centrale → Firenze S.M.N.</td><td>Regional</td><td class="n">46m to 1h01</td><td>37</td><td></td><td class="n">~6:30 PM</td></tr>
+<tr><td class="n">Sat 20</td><td>Firenze S.M.N. → Orvieto</td><td>Regional or Intercity</td><td class="n">1h31 to 2h30</td><td>17</td><td class="n">$22</td><td class="n">~9:30 AM</td></tr>
+<tr><td class="n">Sat 20</td><td>Orvieto → Roma Termini</td><td>Regional or Intercity</td><td class="n">1h00 to 1h41</td><td>13</td><td class="n">$12</td><td class="n">~4:30 PM</td></tr>
+<tr><td class="n">Mon 22</td><td>Roma Termini → Milano Centrale</td><td>Frecciarossa or Italo</td><td class="n">2h59 to 3h36</td><td>37</td><td class="n">$17</td><td class="n">~3:00 PM</td></tr>
+<tr><td class="n">Mon 22</td><td>Milano Centrale → Malpensa T1</td><td>Malpensa Express</td><td class="n">~50m</td><td>every 30 min</td><td class="n">~€13</td><td class="n">~7:30 PM</td></tr>
+</tbody></table></div>
+<p class="note">Book the fast legs as 4 adults in the Trenitalia or Italo app once March dates appear; your 15 year old most likely pays the adult fare. <span class="tag guess">Guess</span> Book at <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener">Trenitalia</a>, <a href="https://www.italotreno.com/en" target="_blank" rel="noopener">Italo</a> or <a href="https://www.thetrainline.com/" target="_blank" rel="noopener">Trainline</a>. The <a href="https://www.malpensaexpress.it/en/" target="_blank" rel="noopener">Malpensa Express</a> can be bought on the day. On Monday evening, eat inside Milano Centrale before the Malpensa Express; going back into Milan from the hotel would cost about 2 hours round trip.</p>
+</div></section>
+
+<section class="band" id="todo" style="background:var(--terrasoft)"><div class="wrap">
+<h2>Still to do</h2>
+<ol class="todo">
+<li>Does the Hotel Artemide booking cover 2 rooms? The Booking.com card shows "2 rooms" only for The Liberty. Check the Venice and Florence room counts too.</li>
+<li>Once the Artemide is confirmed for all four, cancel The Liberty Boutique Hotel (US$1,297) and H10 Palazzo Galla (US$1,711) before their free cancellation deadlines.</li>
+<li>Book the Vatican small group tour before opening (6:30 AM entry, or 5:45 with the key ceremony) as soon as 2027 dates open. They sell out.</li>
+<li>Book Vicus Caprarius for Sun Mar 21 around 2:15 PM by WhatsApp or phone, +39 339 7786192.</li>
+<li>Book Grotta Giusti for Fri Mar 19 at 9:00: terme@grottagiustispa.com or +39 0572 9077992.</li>
+<li>Book dinner at Trattoria Sostanza (Fri) and Trattoria Monti (Sat), and lunch at Buca di Sant'Antonio in Lucca (Fri).</li>
+<li>Tell the Artè Boutique Hotel you'll arrive around 8:30 PM on Mar 17. Its desk closes at 9:00 PM.</li>
+<li>Is breakfast included at Palazzo Veneziano and the Artemide on your rates? It's in the confirmation emails.</li>
+<li>Which terminal does the Mar 23 flight leave from? The Sheraton connects to Terminal 1.</li>
+<li>Colosseum: Full Experience (underground and arena floor) or the standard ticket?</li>
+</ol>
+</div></section>
+
+<section class="band" id="weather" style="background:var(--tealsoft)"><div class="wrap">
+<h2>What the weather is usually like</h2>
+<p class="note">These are typical mid March averages, not a forecast. A real forecast only firms up about 10 days out, so check again around March 6. Expect cool mornings, mild afternoons and a few rainy days. Clocks in Italy don't change until March 28, so sunsets stay around 6:10 to 6:20 PM.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Place</th><th>Day high</th><th>Night low</th><th>Rain</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Venice</td><td class="n">55°F / 13°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 4</td><td>Damp and breezy on the water. Acqua alta (high water) is rarer by March, and the MOSE barriers now hold most of it back.</td></tr>
+<tr><td>Bologna</td><td class="n">59°F / 15°C</td><td class="n">40°F / 4°C</td><td>about 1 day in 4</td><td>Most of the center is under porticoes, so rain hardly matters.</td></tr>
+<tr><td>Florence, Montecatini, Lucca, Pisa</td><td class="n">61°F / 16°C</td><td class="n">41°F / 5°C</td><td>about 1 day in 3</td><td>Lovely in the sun, cool in the evenings, and short lines compared to summer. Thermal water is 28 to 34°C, so bring a cover up.</td></tr>
+<tr><td>Orvieto</td><td class="n">57°F / 14°C</td><td class="n">39°F / 4°C</td><td>about 1 day in 3</td><td>Windy on the hilltop.</td></tr>
+<tr><td>Rome</td><td class="n">63°F / 17°C</td><td class="n">45°F / 7°C</td><td>about 1 day in 3</td><td>The warmest stop. Light jacket weather.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Pack for it</h3>
+<div class="pack"><span>Layers</span><span>Light waterproof jacket</span><span>Compact umbrella</span><span>Shoes you can walk in all day</span><span>Swimsuits for the spa</span><span>Swim caps (or buy at Grotta Giusti)</span><span>Flip flops</span><span>A scarf for church visits</span><span>Some euro cash for traghetti</span></div>
+</div></section>
+
+<section class="band" id="ideas"><div class="wrap">
+<h2>More ideas</h2>
+<p class="note">Extras that didn't make the day by day, for spare hours or a return trip.</p>
+<div class="ideas">
+<div class="pcard"><h3>Florence extras</h3>
+<h4>Must sees</h4><ul>
+<li>David at the <a href="https://www.galleriaaccademiafirenze.it/en/" target="_blank" rel="noopener">Accademia</a></li>
+<li><a href="https://www.uffizi.it/en" target="_blank" rel="noopener">Uffizi</a> and the Vasari Corridor</li>
+<li>Duomo: the dome climb, Giotto's bell tower, the Baptistery and the museum</li>
+<li>Ponte Vecchio, Piazza della Signoria and Palazzo Vecchio from outside</li>
+<li><a href="https://www.bargellomusei.it/" target="_blank" rel="noopener">Medici Chapels</a> and <a href="https://www.google.com/maps/search/?api=1&amp;query=Basilica+di+Santa+Croce%2C+Florence" target="_blank" rel="noopener">Santa Croce</a></li>
+<li>If you have time: the <a href="https://www.bargellomusei.it/" target="_blank" rel="noopener">Bargello</a> (Donatello) and <a href="https://www.uffizi.it/en/pitti-palace" target="_blank" rel="noopener">Pitti Palace with the Boboli Gardens</a></li></ul>
+<h4>Off the beaten path</h4><ul>
+<li>Bardini Garden, the Oltrarno workshops, Sant'Ambrogio market and the Palazzo Vecchio Secret Passages tour</li>
+<li>Frittelle di San Giuseppe, sold only the week of Mar 19</li></ul>
+<h4>Next time: Fiesole half day</h4><ul>
+<li>Bus 7 from Piazza San Marco, about 25 min up into the hills <span class="tag guess">Guess</span>, for a Roman theatre and the view over all of Florence.</li></ul>
+</div>
+<div class="pcard"><h3>Tours and boats</h3>
+<h4>Walking and food tours</h4><ul>
+<li>Venice: an evening cicchetti walk through Cannaregio, along <a href="https://www.google.com/maps/search/?api=1&amp;query=Fondamenta+della+Misericordia%2C+Venice" target="_blank" rel="noopener">Fondamenta della Misericordia</a></li>
+<li>Bologna: a Quadrilatero food tour with mortadella, Parmigiano and fresh pasta</li>
+<li>Florence: Sant'Ambrogio market, or an Oltrarno artisans walk</li>
+<li>Rome: Trastevere food tour at night, or the Jewish Ghetto with fried artichokes</li>
+<li>Compare Walks of Italy, Devour Tours and Eating Europe; book about 2 weeks ahead. <span class="tag guess">Guess</span></li></ul>
+<h4>Boats</h4><ul>
+<li>Venice: a gondola has a fixed city rate of about €90 for 30 min by day, more after 7 PM, and fits up to 5, so one boat takes all of you. Line 12 goes to Burano's colored houses. <span class="tag guess">Check rates</span></li>
+<li>Florence: the <a href="https://www.google.com/maps/search/?api=1&amp;query=Renaioli%2C+Florence" target="_blank" rel="noopener">Renaioli</a> wooden boats on the Arno at sunset, mainly from spring. <span class="tag guess">Check March dates</span></li>
+<li>Rome: Tiber river cruises near Castel Sant'Angelo. <span class="tag guess">Check March schedule</span></li></ul>
+<h4>Scooters and bikes</h4><ul>
+<li>Renting a Vespa means a driver 18 or older with a US license plus an International Driving Permit (AAA, about $20). Easier: a guided Vespa or sidecar tour where a guide drives.</li>
+<li>E bikes through the Florence hills, or bikes on Rome's <a href="https://www.parcoappiaantica.it/" target="_blank" rel="noopener">Appian Way</a>. No bikes in Venice.</li></ul>
+</div>
+<div class="pcard"><h3>Wine windows</h3>
+<p>Florence has about 150 buchette del vino, little arched hatches that palaces used in the 1600s to sell wine to the street. A handful serve again; check the map at buchettedelvino.org before you go. <span class="tag guess">Check before going</span></p>
+<ul>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Babae%2C+Via+Santo+Spirito+21r%2C+Florence" target="_blank" rel="noopener"><b>Babae</b></a>, Via Santo Spirito 21r: wine by the glass and spritz. The classic one, Thursday evening.</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Osteria+delle+Brache%2C+Florence" target="_blank" rel="noopener"><b>Osteria delle Brache</b></a>, Piazza Peruzzi near Santa Croce: wine and small bites.</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Vivoli+gelateria%2C+Florence" target="_blank" rel="noopener"><b>Vivoli</b></a>, near Santa Croce: gelato and coffee through the window.</li>
+<li>Historic windows to spot: Palazzo Antinori, Via delle Belle Donne (a few blocks from the Artè), Borgo San Jacopo, Via del Giglio. Your 15 year old can count how many you find.</li></ul>
+</div>
+</div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap"><footer>
 <h3 style="font-size:17px;margin-bottom:8px">Photo credits</h3>
 <p>Photos from Wikimedia Commons, used under their Creative Commons licenses. Tap a title for the original.</p>
 <ul class="credits">{{CREDITS}}</ul>
-<p>Weather: typical averages from climate-data sources, not a forecast. Anything tagged Guess is an estimate, not a published 2027 fact.</p>
+<p>Weather: typical averages, not a forecast. Anything tagged Guess is an estimate, not a published 2027 fact.</p>
 </footer></div></section>
 
 </body></html>
