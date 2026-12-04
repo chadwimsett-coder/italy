@@ -15,7 +15,6 @@ MUST = '<span class="tag must">Must have</span>'
 # weather (typical mid March averages)
 W = {
  "venice":  ("Venice", "55°F / 13°C", "41°F / 5°C", "about 1 day in 4", "6:10 PM", "Damp and breezy on the water"),
- "bologna": ("Bologna", "59°F / 15°C", "40°F / 4°C", "about 1 day in 4", "6:15 PM", "Porticoes keep you dry"),
  "florence":("Florence", "61°F / 16°C", "41°F / 5°C", "about 1 day in 3", "6:15 PM", "Sunny afternoons, chilly evenings"),
  "tuscany": ("Montecatini, Lucca, Pisa", "61°F / 16°C", "41°F / 5°C", "about 1 day in 3", "6:15 PM", "Warm water, cool air: bring a cover up"),
  "orvieto": ("Orvieto", "57°F / 14°C", "39°F / 4°C", "about 1 day in 3", "6:15 PM", "Windy on the hilltop"),
@@ -63,26 +62,18 @@ DAYS = [
              E("Gelateria Il Doge","Gelateria Il Doge, Campo Santa Margherita, Venice","on Campo Santa Margherita; try the Crema del Doge.")],
  })]),
 
- dict(legs="Venice → Bologna → Florence", kind="Stopover · Bologna between trains", date="Wed · Mar 17", title="Doge's secrets, then Bologna on the way to Florence", w="bologna", hero="bologna-maggiore", items=[
+ dict(legs="Venice → Florence", date="Wed · Mar 17", title="Doge's secrets, then the train to Florence", w="venice", hero="venice-sighs", items=[
   ("7:30", LOCAL + " " + P("Rialto Market", "Mercato di Rialto, Venice") + " with the fish stalls in full swing, and an espresso at the counter. Vaporetto from Zattere, or about 25 min on foot. " + G() + " Optional second traghetto: the " + P("Pescaria to Santa Sofia traghetto", "Traghetto Santa Sofia, Venice") + " leaves right from the fish market. Across and back for about €4 a person.", "venice-rialto-market", ""),
   ("10:00", BOOK + " " + MUST + " " + A("Doge's Palace Secret Itineraries", "https://palazzoducale.visitmuve.it/en/layout-and-collections/special-itineraries/") + ": hidden offices, the torture chamber, Casanova's cell under the lead roof, and the " + P("Bridge of Sighs", "Ponte dei Sospiri, Venice") + ". Afterward, wander the main palace rooms.", "venice-sighs", ""),
   ("~12:45 PM", "Back to the hotel for bags (checkout is noon, so leave them at the desk in the morning). Vaporetto from the Zattere or San Basilio stops to Piazzale Roma, then a short walk over the bridge to the station. Allow 30 min. " + G(), None, ""),
-  ("~1:45 PM", "Frecciarossa Venezia Santa Lucia to Bologna, from 1h21. Leave bags at the station's left luggage. Grab a bite on the train, or fresh pasta when you arrive. " + G(), None, "train"),
-  ("Afternoon", P("Piazza Maggiore", "Piazza Maggiore, Bologna") + ", " + P("San Petronio", "Basilica di San Petronio, Bologna") + " and the food stalls of the " + P("Quadrilatero", "Quadrilatero, Bologna") + ".", None, ""),
-  ("", "The leaning " + P("Two Towers", "Due Torri, Bologna") + " from outside (closed for restoration). " + LOCAL + " The whispering corners of the " + P("Voltone del Podestà", "Voltone del Podestà, Bologna") + ".", "bologna-towers", ""),
-  ("", LOCAL + " The anatomical theatre in the " + A("Archiginnasio", "https://www.archiginnasio.it/") + ".", "bologna-archiginnasio", ""),
-  ("", LOCAL + " The little " + P("window on Via Piella", "Finestrella di Via Piella, Bologna") + " over a hidden canal.", "bologna-piella", ""),
-  ("~6:00 PM", "An early dinner before the train. Most Bologna trattorias don't open until 7:30, so pick one that serves all day (below).", None, ""),
-  ("~7:30 PM", "Frecciarossa Bologna to Florence, about 40 min, then a 15 min walk or short taxi to " + ARTE + " " + BOOKED + " (" + ARTE_MAP + "). <b>Its desk closes at 9:00 PM</b>, so tell the hotel your arrival time. " + G("Check late arrival") + " Shorter version: skip Bologna and take a direct train Venice to Florence, from 1h59.", None, "train"),
+  ("~1:45 PM", "Direct Frecciarossa or Italo, Venezia Santa Lucia to Firenze Santa Maria Novella, from 1h59. Grab lunch for the train at the station. You arrive around 3:45. " + G(), None, "train"),
+  ("~4:15 PM", "Walk about 15 min past San Lorenzo, or take a short taxi, to " + ARTE + " " + BOOKED + " (" + ARTE_MAP + "). Check in runs 2:00 to 9:00 PM.", None, ""),
+  ("~5:30 PM", "A first easy look: 5 min to " + P("Piazza del Duomo", "Piazza del Duomo, Florence") + " to see the cathedral and the Baptistery's bronze " + P("Gates of Paradise", "Porta del Paradiso, Battistero di San Giovanni, Florence") + " from outside, then " + P("Piazza della Repubblica", "Piazza della Repubblica, Florence") + " and its old carousel.", None, ""),
+  ("Evening", "Dinner near the hotel around San Lorenzo, picks below. Early night before tomorrow's 8:15 David.", None, ""),
  ], sleep="Florence, " + ARTE + " (booked), night 1 of 3",
- eat=[("Bologna", {
-  "Food":[E("Osteria dell'Orsa","Osteria dell'Orsa, Via Mentana 1, Bologna","long wooden tables, tagliatelle al ragù and tortellini, cheap. Open all day, 12:15 to 10:30 PM, so it fits a 6:00 dinner."),
-          E("Sfoglia Rina","Sfoglia Rina, Via Castiglione 5, Bologna","fresh pasta shop with a busy lunch counter; a good late lunch."),
-          E("Trattoria Anna Maria","Trattoria Anna Maria, Via Belle Arti 17, Bologna","the tortellini locals point you to. Dinner opens later, so only with a later train.")],
-  "Pizza":[E("Berberè","Berberè pizzeria, Bologna","Bologna born pizzeria with naturally leavened dough.")],
-  "Drinks":[E("Osteria del Sole","Osteria del Sole, Vicolo Ranocchi, Bologna","in the Quadrilatero since 1465. It only pours wine; bring food from the market stalls around it.")],
-  "Dessert":[E("Cremeria Santo Stefano","Cremeria Santo Stefano, Bologna","many locals' pick for the best gelato in town."),
-             E("Gelateria Gianni","Gelateria Gianni, Via San Vitale 2, Bologna","a local chain famous for its over the top flavors.")],
+ eat=[("Florence · San Lorenzo and the Duomo (near the hotel)", {
+  "Food":[E("Trattoria Zà Zà","Trattoria Za Za, Piazza del Mercato Centrale 26r, Florence","a busy Tuscan trattoria on the market square, 5 min from the hotel. Book or go early.")],
+  "Dessert":[E("Perché No!","Gelateria Perche No, Via dei Tavolini, Florence","an old gelateria between the Duomo and Piazza della Signoria.")],
  })]),
 
  dict(date="Thu · Mar 18", title="David, the dome, the Uffizi, and chant at sunset", w="florence", hero="florence-duomo", items=[
@@ -206,7 +197,6 @@ DAYS = [
 
 CAP = {
  "venice-grand-canal":"Rialto Bridge on the Grand Canal","venice-do-mori":"A Venetian bacaro","venice-san-marco":"St. Mark's Basilica doorway","venice-bovolo":"Scala Contarini del Bovolo","venice-acqua-alta":"Libreria Acqua Alta","venice-accademia":"The Salute from the Accademia bridge","venice-misericordia":"Fondamenta della Misericordia","venice-rialto-market":"Rialto fish market hall","venice-sighs":"Bridge of Sighs",
- "bologna-maggiore":"Piazza Maggiore","bologna-towers":"The Two Towers","bologna-archiginnasio":"Archiginnasio anatomical theatre","bologna-piella":"The window on Via Piella",
  "florence-accademia":"Accademia courtyard","florence-duomo":"Brunelleschi's dome","florence-mercato":"Mercato Centrale","florence-uffizi":"Uffizi courtyard","florence-ponte-vecchio":"Ponte Vecchio at dusk","florence-michelangelo":"Florence from Piazzale Michelangelo","florence-san-miniato":"View from San Miniato","florence-pharmacy":"Santa Maria Novella pharmacy",
  "lucca-anfiteatro":"Piazza dell'Anfiteatro, Lucca","lucca-guinigi":"Guinigi Tower, Lucca","pisa-tower":"Field of Miracles, Pisa","orvieto-duomo":"Orvieto Cathedral","orvieto-well":"St. Patrick's Well",
  "rome-navona":"Piazza Navona","rome-pantheon":"Pantheon","rome-trevi":"Trevi Fountain","rome-colosseum":"Colosseum","rome-forum":"Roman Forum","rome-san-clemente":"San Clemente","rome-borghese":"Galleria Borghese","rome-trastevere":"Trastevere lane","rome-aventine":"Rome from the Orange Garden","rome-vatican":"Vatican Museums staircase","rome-st-peters":"St. Peter's Basilica","malpensa":"Malpensa Terminal 1",
