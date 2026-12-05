@@ -95,11 +95,27 @@ footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap
 @media print{.vtabs{display:none}.vpanel[hidden]{display:flex}.vpanel{break-before:page}.vpanel>h2.vtitle{display:block}}
 h2.vtitle{font-size:1.6rem}
 </style>
+<style id="swipe-css">
+.daynav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:58px;z-index:4;background:var(--bg);padding:6px 0}
+.daynav button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px}
+.daynav .arrow{width:40px;height:40px;font-size:1.2rem;font-weight:700;flex:none}
+.daynav .arrow:disabled{opacity:.35;cursor:default}
+.daynav .chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.daynav .chips::-webkit-scrollbar{display:none}
+.daynav .chip{font-family:var(--f-mono);font-size:.75rem;padding:6px 10px;white-space:nowrap}
+.daynav .chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.swipehint{font-size:.8rem;color:var(--muted);margin:0}
+.days.swipe{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-left:0;margin-left:0;gap:16px;align-items:flex-start;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.days.swipe::-webkit-scrollbar{display:none}
+.days.swipe .day{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px}
+.days.swipe .day::before{display:none}
+@media print{.daynav,.swipehint{display:none}.days.swipe{flex-direction:column;overflow:visible;gap:0}.days.swipe .day{border:0;padding:0 0 18px}}
+</style>
 <div class="wrap">
 <header>
 <p class="eyebrow">Tue Mar 16 to Tue Mar 23, 2027 · 3 adults and a 15-year-old · land at Malpensa 6:45 AM, Delta home from Terminal 1 at noon</p>
 <h1>Italy 2027</h1>
-<p class="lede">All three plans in one place. Use the buttons to switch between them. Hotels, Florence must-sees and wine windows are the same in every plan, so they come once at the end. Tap any name for its official site, booking page or map.</p>
+<p class="lede">All three plans in one place. Use the buttons to switch between them, then swipe left and right through the days. Hotels, Florence must-sees and wine windows are the same in every plan, so they come once at the end. Tap any name for its official site, booking page or map.</p>
 <div class="legend">
 <span><span class="tag book">Book ahead</span> needs a timed ticket</span>
 <span><span class="tag local">Lesser known</span> off the main list</span>
@@ -725,5 +741,32 @@ tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v)
 var h=(location.hash||'').replace('#','');var saved=null;try{saved=localStorage.getItem('italyPlan');}catch(e){}
 if(['rail','slow','lucca'].indexOf(h)>=0)show(h);else if(saved&&['rail','slow','lucca'].indexOf(saved)>=0)show(saved);})();
 </script>
-
+<script id="swipe-js">
+(function(){
+document.querySelectorAll('.days').forEach(function(track){
+  var days=[].slice.call(track.querySelectorAll(':scope > .day'));
+  if(days.length<2)return;
+  track.classList.add('swipe');
+  var nav=document.createElement('div');nav.className='daynav';
+  var prev=document.createElement('button');prev.className='arrow';prev.type='button';prev.setAttribute('aria-label','Previous day');prev.textContent='\u2039';
+  var next=document.createElement('button');next.className='arrow';next.type='button';next.setAttribute('aria-label','Next day');next.textContent='\u203A';
+  var chips=document.createElement('div');chips.className='chips';
+  var btns=days.map(function(d,i){var m=d.querySelector('.dayhead .mono');var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=m?m.textContent.replace(/\s*\u00b7\s*/,' '):'Day '+(i+1);b.addEventListener('click',function(){go(i)});chips.appendChild(b);return b;});
+  nav.appendChild(prev);nav.appendChild(chips);nav.appendChild(next);
+  var hint=document.createElement('p');hint.className='swipehint';hint.textContent='Swipe left or right to change days, or tap a day.';
+  track.parentNode.insertBefore(nav,track);track.parentNode.insertBefore(hint,track);
+  var cur=0;
+  function go(i){i=Math.max(0,Math.min(days.length-1,i));track.scrollTo({left:days[i].offsetLeft-track.offsetLeft,behavior:'smooth'});set(i);
+    var top=nav.getBoundingClientRect().top;if(top<0||top>window.innerHeight)nav.scrollIntoView({block:'start'});}
+  function set(i){cur=i;btns.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});prev.disabled=i===0;next.disabled=i===days.length-1;
+    var c=btns[i];chips.scrollTo({left:c.offsetLeft-chips.offsetLeft-chips.clientWidth/2+c.clientWidth/2,behavior:'smooth'});}
+  prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur)set(i);},80);},{passive:true});
+  track.tabIndex=0;track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  set(0);
+});
+function pin(){var v=document.querySelector('.vtabs');var h=v?v.offsetHeight:0;document.querySelectorAll('.daynav').forEach(function(n){n.style.top=h+'px'});}
+pin();window.addEventListener('resize',pin);
+})();
+</script>
 </body></html>
