@@ -115,7 +115,20 @@ h2.vtitle{font-size:1.6rem}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .swap{background:#1c2a47;border-color:#2d3f66}}
 .howto{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 @media print{.daynav,.howto{display:none}}
-</style></head><body>
+</style><style id="swipe-css">
+.daystep{display:flex;align-items:center;gap:10px;position:sticky;z-index:5;background:var(--bg);padding:6px 0}
+.daystep button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:1.2rem;font-weight:700;flex:none}
+.daystep button:disabled{opacity:.35;cursor:default}
+.daystep .lbl{flex:1;text-align:center;font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.swipehint{font-size:.8rem;color:var(--muted);margin:0}
+.daynav a[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.days.swipe{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-left:0;margin-left:0;gap:16px;align-items:flex-start;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.days.swipe::-webkit-scrollbar{display:none}
+.days.swipe .day{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px}
+.days.swipe .day::before{display:none}
+@media print{.daystep,.swipehint{display:none}.days.swipe{flex-direction:column;overflow:visible;gap:0}.days.swipe .day{border:0;padding:0 0 18px;background:none}}
+</style>
+</head><body>
 <div class="wrap">
 <header>
 <p class="eyebrow">Tue Mar 16 to Tue Mar 23, 2027 · 3 adults and a 15-year-old · land at Malpensa 6:45 AM, Delta home from Terminal 1 at noon</p>
@@ -394,5 +407,36 @@ h2.vtitle{font-size:1.6rem}
 <script>
 (function(){try{var d=new Date();var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 var el=document.querySelector('.day[data-date="'+k+'"]');if(el){var a=document.querySelector('.daynav a[href="#'+el.id+'"]');if(a)a.classList.add('today');if(!location.hash)el.scrollIntoView();}}catch(e){}})();
+</script>
+<script>
+(function(){
+var track=document.querySelector('#days .days');if(!track)return;
+var days=[].slice.call(track.querySelectorAll(':scope > .day'));if(days.length<2)return;
+track.classList.add('swipe');
+var topnav=document.querySelector('nav.daynav');
+var bar=document.createElement('div');bar.className='daystep';
+var prev=document.createElement('button');prev.type='button';prev.setAttribute('aria-label','Previous day');prev.textContent='\u2039';
+var next=document.createElement('button');next.type='button';next.setAttribute('aria-label','Next day');next.textContent='\u203A';
+var lbl=document.createElement('span');lbl.className='lbl';lbl.setAttribute('aria-live','polite');
+bar.appendChild(prev);bar.appendChild(lbl);bar.appendChild(next);
+var hint=document.createElement('p');hint.className='swipehint';hint.textContent='Swipe left or right to change days, or tap a day at the top.';
+track.parentNode.insertBefore(bar,track);track.parentNode.insertBefore(hint,track);
+var links={};if(topnav)[].slice.call(topnav.querySelectorAll('a')).forEach(function(a){links[a.getAttribute('href')]=a;});
+var cur=-1;
+function set(i){if(i===cur)return;cur=i;var m=days[i].querySelector('.dayhead .mono');lbl.textContent=(m?m.textContent:'Day '+(i+1))+'  ('+(i+1)+' of '+days.length+')';
+  prev.disabled=i===0;next.disabled=i===days.length-1;
+  days.forEach(function(d,j){var a=links['#'+d.id];if(a)a.setAttribute('aria-current',j===i?'true':'false');});
+  var a=links['#'+days[i].id];if(a&&topnav)topnav.scrollTo({left:a.offsetLeft-topnav.offsetLeft-topnav.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}
+function go(i,instant){i=Math.max(0,Math.min(days.length-1,i));track.scrollTo({left:days[i].offsetLeft-track.offsetLeft,behavior:instant?'auto':'smooth'});set(i);
+  var top=bar.getBoundingClientRect().top;if(top<0||top>window.innerHeight)document.getElementById('days').scrollIntoView({block:'start'});}
+prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+days.forEach(function(d,i){var a=links['#'+d.id];if(a)a.addEventListener('click',function(e){e.preventDefault();go(i);document.getElementById('days').scrollIntoView({block:'start',behavior:'smooth'});try{history.replaceState(null,'','#'+d.id)}catch(x){}});});
+var tm;track.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){set(Math.round(track.scrollLeft/(track.clientWidth+16)));},80);},{passive:true});
+track.tabIndex=0;track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+function pin(){bar.style.top=(topnav?topnav.offsetHeight:0)+'px';}pin();window.addEventListener('resize',pin);
+var start=0,h=(location.hash||'').slice(1),k=new Date(),key=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
+days.forEach(function(d,i){if(d.id===h||(!h&&d.getAttribute('data-date')===key))start=i;});
+set(start);if(start)requestAnimationFrame(function(){track.scrollLeft=days[start].offsetLeft-track.offsetLeft;});
+})();
 </script>
 </body></html>
