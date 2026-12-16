@@ -179,6 +179,24 @@ header::after{content:"";display:block;height:4px;border-radius:2px;background:l
 .hero figcaption{font-family:var(--f-body);font-style:italic}
 @media print{a{color:#a8402a}}
 </style>
+<style id="stop-css">
+.route .stop{font:inherit;color:inherit;background:none;border:0;padding:4px 10px 4px 0;cursor:pointer;text-align:left;border-radius:6px}
+.route .stop b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}
+.route .stop:hover b,.route .stop[aria-expanded="true"] b{color:var(--accent);text-decoration-color:var(--accent)}
+.route .stop.pass[aria-expanded="true"] b{color:var(--accent)}
+.routehint{margin-top:-4px}
+.stopcard{position:relative;display:grid;grid-template-columns:150px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:12px;animation:scin .18s ease-out}
+.stopcard[hidden]{display:none}
+.stopcard img{width:100%;height:100%;min-height:120px;object-fit:cover;border-radius:6px}
+.sc-body{display:flex;flex-direction:column;gap:8px;padding-right:24px}
+.sc-us b{color:var(--accent)}
+.sc-go{display:flex;flex-wrap:wrap;gap:6px}
+.sc-go a{font-family:var(--f-mono);font-weight:600;font-size:.78rem;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.sc-x{position:absolute;top:16px;right:16px;z-index:1;background:var(--surface)!important;border-radius:50%;width:32px;height:32px;box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:1.4rem;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 6px}
+@keyframes scin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.stopcard{grid-template-columns:1fr}.stopcard img{height:150px;min-height:0}}
+@media print{.routehint,.stopcard{display:none}.route .stop b{text-decoration:none}}
+</style>
 </head><body>
 <div class="wrap">
 <header>
@@ -187,12 +205,25 @@ header::after{content:"";display:block;height:4px;border-radius:2px;background:l
 <h1><span class="it">Italy</span> 2027</h1>
 <p class="lede">Our main plan: three cities, no required day trips, late starts, afternoon rests and taxis instead of hills. Venice for one night, Florence for three at the Artè Boutique Hotel, a direct train to Rome for two nights at Hotel Artemide, then the last night at Malpensa before the noon flight. Lucca and Pisa is an optional swap for Friday. Tap any name for its official site, booking page or map.</p>
 <div aria-label="Route" class="route">
-<div class="stop pass"><b>Malpensa</b><span>land 6:45</span></div><div class="seg"></div>
-<div class="stop"><b>Venice</b><span>1 night</span></div><div class="seg"></div>
-<div class="stop"><b>Florence</b><span>3 nights · booked</span></div><div class="seg"></div>
-<div class="stop pass"><b>Lucca + Pisa</b><span>optional Fri</span></div><div class="seg"></div>
-<div class="stop"><b>Rome</b><span>2 nights</span></div><div class="seg"></div>
-<div class="stop"><b>Malpensa</b><span>1 night</span></div>
+<button type="button" class="stop pass" aria-expanded="false" aria-controls="stop-mxp1" data-stop="mxp1"><b>Malpensa</b><span>land 6:45</span></button>
+<div class="seg"></div>
+<button type="button" class="stop" aria-expanded="false" aria-controls="stop-ven" data-stop="ven"><b>Venice</b><span>1 night</span></button>
+<div class="seg"></div>
+<button type="button" class="stop" aria-expanded="false" aria-controls="stop-flo" data-stop="flo"><b>Florence</b><span>3 nights · booked</span></button>
+<div class="seg"></div>
+<button type="button" class="stop pass" aria-expanded="false" aria-controls="stop-lp" data-stop="lp"><b>Lucca + Pisa</b><span>optional Fri</span></button>
+<div class="seg"></div>
+<button type="button" class="stop" aria-expanded="false" aria-controls="stop-rom" data-stop="rom"><b>Rome</b><span>2 nights</span></button>
+<div class="seg"></div>
+<button type="button" class="stop" aria-expanded="false" aria-controls="stop-mxp2" data-stop="mxp2"><b>Malpensa</b><span>1 night</span></button>
+</div>
+<p class="swipehint routehint">Tap a stop to see what it is.</p>
+<div class="stopcard" id="stop-mxp1" hidden><img src="img/malpensa.jpg" alt="Malpensa Terminal 1" loading="lazy"><div class="sc-body"><h3>Malpensa</h3><p>Milan&#x27;s main international airport, about 30 miles northwest of the city. It is only a gateway for us.</p><p class="sc-us"><b>For us:</b> Land Tue Mar 16 at 6:45 AM, then the Malpensa Express and a high speed train straight to Venice (8:20 AM, in by 12:12 PM).</p><div class="sc-go"><a href="#d16" data-go="d16">Tue 16</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
+<div class="stopcard" id="stop-ven" hidden><img src="img/venice-grand-canal.jpg" alt="Rialto Bridge on the Grand Canal" loading="lazy"><div class="sc-body"><h3>Venice</h3><p>A city built on 118 little islands in a lagoon, joined by canals and about 400 bridges. There are no cars: you get around on foot and by water bus.</p><p class="sc-us"><b>For us:</b> Tue Mar 16, 1 night at Palazzo Veneziano. Highlights: the Grand Canal on water bus line 1, St. Mark&#x27;s, the Doge&#x27;s Palace Secret Itineraries and a mask making class.</p><div class="sc-go"><a href="#d16" data-go="d16">Tue 16</a><a href="#d17" data-go="d17">Wed 17</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
+<div class="stopcard" id="stop-flo" hidden><img src="img/florence-duomo.jpg" alt="Brunelleschi&#x27;s dome" loading="lazy"><div class="sc-body"><h3>Florence</h3><p>The capital of Tuscany and the birthplace of the Renaissance, home of Michelangelo&#x27;s David, the Duomo and the Ponte Vecchio.</p><p class="sc-us"><b>For us:</b> Mar 17 to 20, 3 nights at the Artè Boutique Hotel. Highlights: David at the Accademia, sunset at Piazzale Michelangelo, a Vespa ride in the hills and the little wine windows.</p><div class="sc-go"><a href="#d17" data-go="d17">Wed 17</a><a href="#d18" data-go="d18">Thu 18</a><a href="#d19" data-go="d19">Fri 19</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
+<div class="stopcard" id="stop-lp" hidden><img src="img/lucca-anfiteatro.jpg" alt="Piazza dell&#x27;Anfiteatro, Lucca" loading="lazy"><div class="sc-body"><h3>Lucca + Pisa</h3><p>Two Tuscan towns an easy train ride from Florence. Lucca is flat and wrapped in Renaissance walls you can bike on top of. Pisa has the Leaning Tower on the Field of Miracles.</p><p class="sc-us"><b>For us:</b> An optional swap for the Vespa day on Fri Mar 19. Regional trains, no booking needed; only the tower climb is timed.</p><div class="sc-go"><a href="#daytrip" data-go="daytrip">Day trip details</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
+<div class="stopcard" id="stop-rom" hidden><img src="img/rome-trevi.jpg" alt="Trevi Fountain" loading="lazy"><div class="sc-body"><h3>Rome</h3><p>Italy&#x27;s capital, with almost 3,000 years of history stacked up in one city: ancient Rome, Renaissance churches and the Vatican.</p><p class="sc-us"><b>For us:</b> Mar 20 to 22, 2 nights at Hotel Artemide on Via Nazionale, about 15 minutes on foot to Trevi. Highlights: the Trevi Fountain and the ruins underneath it, the Pantheon, the Colosseum, a golf cart tour, Trastevere and the Vatican.</p><div class="sc-go"><a href="#d20" data-go="d20">Sat 20</a><a href="#d21" data-go="d21">Sun 21</a><a href="#d22" data-go="d22">Mon 22</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
+<div class="stopcard" id="stop-mxp2" hidden><img src="img/malpensa.jpg" alt="Malpensa Terminal 1" loading="lazy"><div class="sc-body"><h3>Malpensa</h3><p>Back to Milan&#x27;s airport for an easy last night, so there&#x27;s no early morning rush to catch the flight.</p><p class="sc-us"><b>For us:</b> Mon Mar 22 at the Sheraton Milan Malpensa Airport Hotel. A covered walkway leads to Terminal 1 for the Delta flight home at noon on Tue Mar 23.</p><div class="sc-go"><a href="#d22" data-go="d22">Mon 22</a><a href="#d23" data-go="d23">Tue 23</a></div></div><button type="button" class="sc-x" aria-label="Close">×</button></div>
 </div>
 
 <div class="legend">
@@ -498,6 +529,16 @@ function pin(){bar.style.top=(topnav?topnav.offsetHeight:0)+'px';}pin();window.a
 var start=0,h=(location.hash||'').slice(1),k=new Date(),key=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
 days.forEach(function(d,i){if(d.id===h||(!h&&d.getAttribute('data-date')===key))start=i;});
 set(start);if(start)requestAnimationFrame(function(){track.scrollLeft=days[start].offsetLeft-track.offsetLeft;});
+})();
+</script>
+<script>
+(function(){
+var btns=[].slice.call(document.querySelectorAll('.route .stop'));
+function close(){btns.forEach(function(b){b.setAttribute('aria-expanded','false');document.getElementById('stop-'+b.dataset.stop).hidden=true;});}
+btns.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';close();if(!open){b.setAttribute('aria-expanded','true');var c=document.getElementById('stop-'+b.dataset.stop);c.hidden=false;var r=c.getBoundingClientRect();if(r.bottom>window.innerHeight)c.scrollIntoView({block:'nearest',behavior:'smooth'});}});});
+document.querySelectorAll('.stopcard .sc-x').forEach(function(x){x.addEventListener('click',close);});
+document.querySelectorAll('.stopcard a[data-go]').forEach(function(a){a.addEventListener('click',function(e){var nav=document.querySelector('nav.daynav a[href="#'+a.dataset.go+'"]');if(nav&&/^d\d+$/.test(a.dataset.go)){e.preventDefault();nav.click();}});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body></html>
